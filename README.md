@@ -2,6 +2,8 @@
 
 202471020 冉啟璇｜24 级电商（商务智能方向）班｜指导教师：孙智广
 
+GitHub 仓库：https://github.com/yingjiangkaifeiji/ecom-service-agent-review-202471020
+
 ## 一句话
 
 差评的主矛盾是服务响应与履约时效，不是质量；客服助手的首要能力是定版、拒答与引用原文。
