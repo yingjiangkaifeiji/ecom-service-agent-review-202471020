@@ -44,7 +44,7 @@ check("正文页数", 11 - 3 + 1, 9)
 
 doc = Document(DOCX)
 paras = doc.paragraphs
-title_p = next(p for p in paras if p.text.strip() == "题目H：电商客服智能体与差评归因助手")
+title_p = next(p for p in paras if p.text.strip() == "题目 H：电商客服智能体与差评归因助手")
 check("文章标题字号pt", title_p.runs[0].font.size.pt, 22.0)
 h1 = next(p for p in paras if p.text.strip() == "一、总体介绍")
 check("一级标题字号pt", h1.runs[0].font.size.pt, 14.0)

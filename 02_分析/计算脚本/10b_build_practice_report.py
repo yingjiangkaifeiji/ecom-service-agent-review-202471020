@@ -34,7 +34,7 @@ NAVY_FILL = "1f4f43"
 LIGHT_FILL = "eef5f0"
 
 LAST_TABLE = None
-TITLE = "题目H：电商客服智能体与差评归因助手"
+TITLE = "题目 H：电商客服智能体与差评归因助手"
 STUDENT = "冉啟璇"
 SID = "202471020"
 CLASS_NAME = "24级电商（商务智能方向）班"
