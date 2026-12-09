@@ -279,9 +279,9 @@ def cover():
 
     headers = ["评分标准", "各项标准满分", "学生得分", "总分"]
     for i, h in enumerate(headers):
-        grade_cell(t.rows[0].cells[i], h, True, 10.6, NAVY_FILL)
+        grade_cell(t.rows[0].cells[i], h, True, 10.6, None)
         for r in t.rows[0].cells[i].paragraphs[0].runs:
-            r.font.color.rgb = RGBColor(255, 255, 255)
+            r.font.color.rgb = INK
     for ri, (label, score) in enumerate(grading, start=1):
         row = t.rows[ri]
         row.height = Cm(0.9)
