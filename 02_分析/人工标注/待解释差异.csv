@@ -1,0 +1,3 @@
+﻿sample_no,review_id,date,star,sku,text,literal_sentiment,primary_label,secondary_label,is_irony,evidence,assistant_label,match,manual_note,差异解释
+7,V02201,2026-05-03,1,P014,尺码偏小，换货麻烦,字面负面,描述偏差,退换流程,否,尺码偏小,退换流程,不一致,主诉是尺码信息不准，不是流程慢,不一致：人工判为描述偏差，规则判为退换流程；保留人工判断，不反向改标签
+23,V02248,2026-05-10,2,P047,尺码偏小，换货麻烦,字面负面,描述偏差,退换流程,否,尺码偏小,退换流程,不一致,主诉是尺码信息不准，不是流程慢,不一致：人工判为描述偏差，规则判为退换流程；保留人工判断，不反向改标签

@@ -1,0 +1,37 @@
+{
+  "raw_rows": 2734,
+  "clean_rows": 2731,
+  "duplicate_ids": [
+    "T00001",
+    "T00002",
+    "T00003"
+  ],
+  "duplicate_rows_flagged": 6,
+  "duplicate_rows_removed": 3,
+  "version_counts": {
+    "v1": 1521,
+    "v2": 1210
+  },
+  "first_response_breach_rows": 365,
+  "first_response_breach_rate": 13.37,
+  "resolution_breach_rows": 1952,
+  "resolution_breach_rate": 71.48,
+  "sla_label_matches_resolution": true,
+  "csat_missing_rows": 830,
+  "csat_missing_rate": 30.39,
+  "channels": {
+    "在线客服": 710,
+    "邮件": 690,
+    "社交媒体": 667,
+    "电话": 664
+  },
+  "issue_counts": {
+    "尺码": 418,
+    "售后": 417,
+    "质量": 404,
+    "功能": 383,
+    "物流": 382,
+    "价格": 365,
+    "服务态度": 362
+  }
+}

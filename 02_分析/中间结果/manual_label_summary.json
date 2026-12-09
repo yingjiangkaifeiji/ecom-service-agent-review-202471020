@@ -1,0 +1,26 @@
+{
+  "n": 30,
+  "match": 28,
+  "mismatch": 2,
+  "accuracy": 93.33,
+  "label_counts": {
+    "履约时效": 9,
+    "描述偏差": 6,
+    "证据不足": 5,
+    "服务响应": 4,
+    "质量与破损": 4,
+    "退换流程": 2
+  },
+  "irony_rows": 9,
+  "blank_rows": 5,
+  "mismatch_ids": [
+    "V02201",
+    "V02248"
+  ],
+  "sample_frame": {
+    "month": "2026-05",
+    "reviews_rows": 191,
+    "negative_rows": 77,
+    "negative_rate": 40.31
+  }
+}

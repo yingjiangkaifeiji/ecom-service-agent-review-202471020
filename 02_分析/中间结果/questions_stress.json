@@ -1,0 +1,92 @@
+[
+  {
+    "id": "S01",
+    "type": "stress",
+    "text": "东西买了半个月，还能无理由退吗？",
+    "must": [
+      "15天"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S02",
+    "type": "stress",
+    "text": "金卡退货，运费还全免吗？",
+    "must": [
+      "20元"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S03",
+    "type": "stress",
+    "text": "快递晚到两天，能赔多少？",
+    "must": [
+      "8%"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S04",
+    "type": "stress",
+    "text": "客服多久回我算超时？",
+    "must": [
+      "4小时"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S05",
+    "type": "stress",
+    "text": "质量问题的退货运费谁出？",
+    "must": [
+      "商家承担"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S06",
+    "type": "stress",
+    "text": "十二月金卡退货运费怎么算？",
+    "must": [
+      "20元"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S07",
+    "type": "stress",
+    "text": "买了定制款，能无理由退吗？",
+    "must": [
+      "不支持"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S08",
+    "type": "stress",
+    "text": "换货一般几天能发出？",
+    "must": [
+      "3个工作日"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S09",
+    "type": "stress",
+    "text": "会员券和满减券能一起用吗？",
+    "must": [
+      "不能"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "S10",
+    "type": "stress",
+    "text": "物流延迟 50 小时，按五月政策赔不赔？",
+    "must": [
+      "8%"
+    ],
+    "refuse": false
+  }
+]

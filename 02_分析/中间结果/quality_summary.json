@@ -1,0 +1,54 @@
+{
+  "main": {
+    "rows": 3590,
+    "negative_rows": 1466,
+    "negative_rate": 40.84,
+    "blank_text_rows": 287,
+    "blank_text_rate": 7.99,
+    "blank_negative_rows": 118,
+    "irony_rows": 624,
+    "irony_negative_rows": 505,
+    "irony_negative_rate": 34.45,
+    "fake_rows": 8,
+    "five_star_rows": 1069,
+    "fake_five_share": 0.75,
+    "star_mean": 3.0786,
+    "star_mean_ex_fake": 3.0743,
+    "label_counts": {
+      "服务响应": 362,
+      "履约时效": 343,
+      "质量与破损": 282,
+      "描述偏差": 199,
+      "退换流程": 162,
+      "证据不足": 118
+    }
+  },
+  "ext": {
+    "rows": 500,
+    "negative_rows": 175,
+    "negative_rate": 35.0,
+    "blank_text_rows": 26,
+    "blank_text_rate": 5.2,
+    "blank_negative_rows": 11,
+    "irony_rows": 40,
+    "irony_negative_rows": 40,
+    "irony_negative_rate": 22.86,
+    "fake_rows": 12,
+    "five_star_rows": 168,
+    "fake_five_share": 7.14,
+    "star_mean": 3.29,
+    "star_mean_ex_fake": 3.248,
+    "label_counts": {
+      "质量与破损": 63,
+      "履约时效": 41,
+      "服务响应": 34,
+      "描述偏差": 26,
+      "证据不足": 11
+    }
+  },
+  "may_2026": {
+    "rows": 191,
+    "negative_rows": 77,
+    "negative_rate": 40.31
+  }
+}

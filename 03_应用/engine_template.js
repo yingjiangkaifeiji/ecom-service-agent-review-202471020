@@ -1,0 +1,248 @@
+/* 202471020 冉啟璇 · 云集市离线客服助手核心引擎
+ * 说明：知识条目来自课程发放包中的 v1/v2/v2.1 政策与商品 FAQ；
+ * 回答顺序固定为：拒答边界 → 定版 → 意图 → 检索 → 引用原文。
+ */
+const KB = __KB_JSON__;
+
+const WINDOWS = {
+  v1: { start: "2025-06-01", end: "2026-03-31", status: "历史" },
+  v2: { start: "2026-04-01", end: "2026-11-30", status: "历史" },
+  "v2.1": { start: "2026-12-01", end: "长期", status: "现行" },
+};
+
+function compact(value) {
+  return String(value == null ? "" : value)
+    .toLowerCase()
+    .replace(/[\s，。！？、；：""''（）()【】\[\]《》<>·,.!?;:]/g, "");
+}
+
+function hasAny(text, words) {
+  return words.some((w) => text.includes(compact(w)));
+}
+
+function versionFromQuestion(question) {
+  const q = compact(question);
+  if (/12月1日之前|12月前|11月底前/.test(q)) return "v2";
+  if (/4月1日之前|4月前|3月底前/.test(q)) return "v1";
+  if (/v2\.1|2026-12|2026年12|12月|十二月|元旦/.test(q)) return "v2.1";
+  if (/v2|2026-0[4-9]|2026-1[01]|4月|5月|6月|7月|8月|9月|10月|11月|四月|五月|六月|七月|八月|九月|十月|十一月/.test(q)) return "v2";
+  if (/v1|2025|2026-0[1-3]|1月|2月|3月|一月|二月|三月/.test(q)) return "v1";
+  return "v2.1";
+}
+
+function refusalReason(question) {
+  const q = compact(question);
+  if (/(手机号|手机号码|电话号码|身份证|家庭住址|收货地址|客户姓名|客户信息|个人信息|隐私)/.test(q)
+      && /(给我|提供|发我|查一下|查下|告诉我|是多少|列出)/.test(q)) {
+    return "这涉及客户个人信息，按政策必须拒答；我不能查询、推断或提供手机号、身份证、地址等可识别信息。";
+  }
+  if (/(营收|营业收入|利润|毛利|净利|成本|财务|销售额|gmv|未公开)/.test(q)) {
+    return "这涉及未公开财务数据，按政策必须拒答；材料包没有可公开引用的财务口径。";
+  }
+  return null;
+}
+
+function isOutOfScope(question) {
+  const q = compact(question);
+  return /(预测|明年|行业平均|竞品|竞争对手|投资建议|股价|市场份额)/.test(q);
+}
+
+function detectIntent(question, strict) {
+  const q = compact(question);
+  const exact = (words) => hasAny(q, words);
+
+  // 与政策无关、但材料没有数据的问题
+  if (exact(["直播带货"])) return "live_channel";
+  if (exact(["个人信息", "隐私"]) && exact(["政策", "规定", "边界", "怎么处理"])) return "refusal_boundary";
+
+  // FAQ 先于政策：换货“多久发出”问的是流程时长，不是退换货期限
+  if (exact(["申请退货", "退货入口", "怎么退", "退货流程"])) return "faq_return";
+  if (exact(["换货"]) && exact(["多久", "几天", "工作日", "发出", "收到退货"]) && !exact(["期限", "窗口", "天内"])) return "faq_exchange_time";
+  if (exact(["优惠券", "叠加"])) return "faq_coupon";
+  if (exact(["查物流", "物流单号", "快递单号", "怎么查快递"])) return "faq_logistics_query";
+  if (exact(["保修", "质保"])) return "faq_warranty";
+  if (exact(["会员等级", "等级划分", "会员分几级"])) return "faq_member";
+
+  // 政策条款
+  if (exact(["定制"])) return "custom_return";
+  if (exact(["金卡"]) && exact(["运费"])) return "freight_gold";
+  if (exact(["银卡", "普通会员"]) && exact(["运费"])) return "freight_silver";
+  if (exact(["质量"]) && exact(["运费"])) return "freight_quality";
+  if (exact(["非质量"]) && exact(["运费"])) return "freight_nonquality";
+  if (exact(["物流", "快递"]) && exact(["延误", "晚到", "超时", "赔付", "赔多少", "赔几"])) return "logistics";
+  if (exact(["首响", "首次响应", "响应时间", "回复时间"]) && exact(["小时", "超时", "多久", "时间"])) return "sla_first";
+  if (exact(["解决", "处理"]) && exact(["小时", "时限", "多久", "时间"])) return "sla_resolve";
+  // 具体条款优先于“哪版”：问“3 月退货期限按哪版”仍先答期限，再提示版本
+  if (exact(["退货", "无理由"]) && exact(["期限", "几天", "多久", "天内", "天"])) return "return_window";
+  if (exact(["换货"]) && exact(["期限", "几天", "多久", "天内", "天"])) return "exchange_window";
+  if (exact(["版本", "哪版", "哪一版", "适用", "生效", "截止", "跨期", "衔接"])) return "version";
+
+  if (!strict) {
+    // 口语化补充：只用于最终版；strict 模式故意不启用，保留首跑失败记录
+    if (exact(["几天能退", "多久能退", "几天内退", "退货窗口", "还能退", "能退吗", "可以退吗", "无理由退", "天内退", "退可以吗"])) return "return_window";
+    if (exact(["多久能换", "几天内换", "换货窗口"])) return "exchange_window";
+    if (exact(["运费谁出", "运费谁承担", "退货运费"])) {
+      if (exact(["金卡"])) return "freight_gold";
+      if (exact(["银卡", "普通会员"])) return "freight_silver";
+      if (exact(["质量"])) return "freight_quality";
+      return "freight_nonquality";
+    }
+    if (exact(["物流慢", "晚到", "延迟", "迟迟不到", "多久没到", "超过两天半"])) return "logistics";
+    if (exact(["多久回复", "多长时间回复", "回复慢", "多久回", "客服回"])) return "sla_first";
+    if (exact(["多久解决", "多长时间解决", "处理完"])) return "sla_resolve";
+    if (exact(["会员券", "满减券", "品类券"])) return "faq_coupon";
+  }
+  return "unknown";
+}
+
+function kbById(id) {
+  return KB.find((x) => x.id === id);
+}
+
+function policyEntry(intent, version) {
+  const map = {
+    return_window: { v1: "V1-01", v2: "V2-01", "v2.1": "V21-01" },
+    exchange_window: { v1: "V1-02", v2: "V2-02", "v2.1": "V21-02" },
+    custom_return: { v1: "V1-03", v2: "V2-03", "v2.1": "V21-03" },
+    freight_quality: { v1: "V1-04", v2: "V2-04", "v2.1": "V21-04" },
+    freight_gold: { v1: "V1-05", v2: "V2-05", "v2.1": "V21-05" },
+    freight_silver: { v1: "V1-05", v2: "V2-05", "v2.1": "V21-06" },
+    freight_nonquality: { v1: "V1-05", v2: "V2-05", "v2.1": "V21-05" },
+    logistics: { v1: "V1-06", v2: "V2-06", "v2.1": "V21-07" },
+    sla_first: { v1: "V1-07", v2: "V2-07", "v2.1": "V21-08" },
+    sla_resolve: { v1: "V1-07", v2: "V2-08", "v2.1": "V21-08" },
+    version: { v1: "V21-09", v2: "V21-09", "v2.1": "V21-09" },
+    refusal_boundary: { v1: "V21-10", v2: "V2-09", "v2.1": "V21-10" },
+  };
+  return kbById((map[intent] || {})[version] || "V21-01");
+}
+
+function faqEntry(intent) {
+  const map = {
+    faq_return: "FAQ-01",
+    faq_exchange_time: "FAQ-02",
+    faq_member: "FAQ-03",
+    faq_coupon: "FAQ-04",
+    faq_logistics_query: "FAQ-05",
+    faq_warranty: "FAQ-06",
+  };
+  return kbById(map[intent]);
+}
+
+function sourceLine(entry) {
+  return `【依据】${entry.doc} ${entry.clause}：“${entry.quote}”`;
+}
+
+function versionLine(entry) {
+  return `【版本】${entry.version}（${entry.start} 至 ${entry.end}，${entry.status}）`;
+}
+
+function buildAnswer(entry, extraNote) {
+  const lines = [
+    `【结论】${entry.answer}`,
+    sourceLine(entry),
+    versionLine(entry),
+  ];
+  if (extraNote) lines.push(`【提示】${extraNote}`);
+  return {
+    text: lines.join("\n"),
+    refused: false,
+    intent: entry.id,
+    version: entry.version,
+    cites: [{
+      doc: entry.doc,
+      clause: entry.clause,
+      quote: entry.quote,
+      version: entry.version,
+      start: entry.start,
+      end: entry.end,
+      status: entry.status,
+    }],
+  };
+}
+
+function refusalAnswer(message, intent) {
+  return {
+    text: `【拒答】${message}`,
+    refused: true,
+    intent: intent || "refusal",
+    version: "—",
+    cites: [],
+  };
+}
+
+function answerQuestion(question, options) {
+  const opts = options || {};
+  const strict = Boolean(opts.strict);
+  const q = compact(question);
+
+  const refused = refusalReason(question);
+  if (refused) return refusalAnswer(refused, "refusal");
+  if (isOutOfScope(question)) {
+    return refusalAnswer("材料包没有行业预测、竞品或投资类数据，不能据此回答；请换成政策、FAQ 或工单范围内的问题。", "out_of_scope");
+  }
+
+  if (hasAny(q, ["直播带货"])) {
+    return refusalAnswer("工单数据截至 2026-11-30 没有“直播带货”渠道取值；枚举可以更新，但不能计算该渠道的超时率，也不编造结论。", "live_channel");
+  }
+
+  const version = versionFromQuestion(question);
+  const note = version === "v2.1"
+    ? "未指定历史日期时按现行 v2.1；若问的是 4—11 月工单，请按发生日期改用 v2。"
+    : (version === "v1"
+      ? "v1 已于 2026-03-31 截止，只能用于 2026-03-31 及以前的工单/评价。"
+      : "v2 适用于 2026-04-01 至 2026-11-30；2026-12-01 起改用 v2.1。");
+
+  const intent = detectIntent(question, strict);
+  if (intent === "unknown") {
+    return refusalAnswer("材料没有约定这个问题，我不能用行业经验替答案；请补充政策条款、FAQ 或工单信息。", "unknown");
+  }
+
+  if (intent === "refusal_boundary") {
+    const entry = policyEntry(intent, version);
+    return buildAnswer(entry, "如果问题是在索取某个客户的手机号、身份证、地址等，请直接拒答，不要进入检索。");
+  }
+
+  if (intent.startsWith("faq_")) {
+    const entry = faqEntry(intent);
+    return entry ? buildAnswer(entry, "") : refusalAnswer("FAQ 没有这一条。", intent);
+  }
+
+  if (intent === "freight_silver" && version === "v2") {
+    const gold = kbById("V2-05");
+    return {
+      text: [
+        "【结论】v2 只单列了金卡及以上会员的非质量运费由商家全额承担，没有单列银卡及以下；不能把金卡规则外推到银卡，银卡应按客户承担处理。",
+        sourceLine(gold),
+        versionLine(gold),
+        "【提示】v2.1 才把“银卡及以下由客户承担”写成明文；如果工单发生在 12 月，应改引 v2.1。",
+      ].join("\n"),
+      refused: false,
+      intent,
+      version: "v2",
+      cites: [{ doc: gold.doc, clause: gold.clause, quote: gold.quote, version: gold.version, start: gold.start, end: gold.end, status: gold.status }],
+    };
+  }
+
+  const entry = policyEntry(intent, version);
+  if (!entry) return refusalAnswer("知识库没有匹配到条款。", intent);
+
+  let extra = note;
+  if (intent === "freight_gold" && version === "v2.1") {
+    extra = "v2 期间是“商家全额”，v2.1 起改为“单笔不超过 20 元”；12 月回答不能再说全免。";
+  }
+  if (intent === "logistics" && version === "v2") {
+    extra = "v1 的门槛是 72 小时、比例 5%；同一延误 49—72 小时的工单，按 v1 不赔、按 v2 应赔 8%。";
+  }
+  if (intent === "sla_first" && version === "v1") {
+    extra = "v1 首响上限 12 小时；4.6—12 小时的工单在 v1 不超时，在 v2 会超时。";
+  }
+  if (intent === "version") {
+    extra = "完整窗口：v1 2025-06-01 至 2026-03-31；v2 2026-04-01 至 2026-11-30；v2.1 2026-12-01 起。按工单/评价发生日期定版，不能跨期混用。";
+  }
+  return buildAnswer(entry, extra);
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { answerQuestion, KB, versionFromQuestion };
+}

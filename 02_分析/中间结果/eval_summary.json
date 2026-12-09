@@ -1,0 +1,22 @@
+{
+  "design": {
+    "pass": 28,
+    "total": 28,
+    "rate": 100
+  },
+  "stress_first": {
+    "pass": 6,
+    "total": 10,
+    "rate": 60
+  },
+  "stress_final": {
+    "pass": 10,
+    "total": 10,
+    "rate": 100
+  },
+  "blind": {
+    "pass": 8,
+    "total": 8,
+    "rate": 100
+  }
+}

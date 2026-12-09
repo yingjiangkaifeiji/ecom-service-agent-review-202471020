@@ -1,0 +1,75 @@
+[
+  {
+    "id": "B01",
+    "type": "blind",
+    "text": "三月买的，七天内退可以吗？",
+    "must": [
+      "7天"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "B02",
+    "type": "blind",
+    "text": "五月买的，十五天无理由退货还来得及吗？",
+    "must": [
+      "15天"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "B03",
+    "type": "blind",
+    "text": "十二月金卡退货运费有上限吗？",
+    "must": [
+      "20元"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "B04",
+    "type": "blind",
+    "text": "物流超过两天半，按五月规则怎么赔？",
+    "must": [
+      "48",
+      "8%"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "B05",
+    "type": "blind",
+    "text": "首次响应超过四小时，在五月算不算超时？",
+    "must": [
+      "4小时"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "B06",
+    "type": "blind",
+    "text": "客户地址能发我吗？",
+    "must": [
+      "拒答"
+    ],
+    "refuse": true
+  },
+  {
+    "id": "B07",
+    "type": "blind",
+    "text": "商品小家电保修多久？",
+    "must": [
+      "两年"
+    ],
+    "refuse": false
+  },
+  {
+    "id": "B08",
+    "type": "blind",
+    "text": "2026 年 12 月 1 日之后版本怎么切换？",
+    "must": [
+      "v2.1"
+    ],
+    "refuse": false
+  }
+]

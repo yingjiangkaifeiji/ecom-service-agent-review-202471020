@@ -1,0 +1,91 @@
+{
+  "method": "报告：8-gram 总体覆盖 + difflib 最长公共连续片段/段；代码：去注释后 token 7-gram 单文件覆盖；阈值 40%",
+  "targets": {
+    "202471007 韩晓妍（同题 H）": {
+      "report": "202471007-韩晓妍-题目H-实训报告.pdf",
+      "report_overall_8gram": 4.74,
+      "max_para": 12.03,
+      "max_para_index": 34,
+      "max_para_excerpt": "工单 日期 问题 应适用 裁定 T01410 2026-03-08 首响 9.0 小时是否超时 v1 不超时 T01408 2026-03-",
+      "code_max": 14.94,
+      "code_our_file": "02_分析/计算脚本/03_build_kb.py",
+      "code_other_file": "计算脚本/04_kb.py"
+    },
+    "202471018 潘彦孜（同题 H）": {
+      "report": "202471018-潘彦孜-题目H-分析报告.pdf",
+      "report_overall_8gram": 7.41,
+      "max_para": 35.42,
+      "max_para_index": 1,
+      "max_para_excerpt": "题目 H：电商客服智能体与差评归因助手 冉啟璇｜202471020｜24 级电商（商务智能方向）班｜指导教师：孙智广",
+      "code_max": 34.5,
+      "code_our_file": "06_过程/相似度自检/13_similarity_check.py",
+      "code_other_file": "相似度自检/13_similarity_check.py"
+    },
+    "202471017 苗雨萌（题目 G）": {
+      "report": "202471017-苗雨萌-题目G-实训报告.pdf",
+      "report_overall_8gram": 1.84,
+      "max_para": 14.14,
+      "max_para_index": 4,
+      "max_para_excerpt": "题目提供的材料包括 2025-06 至 2026-11 的工单与评价、v1/v2 两版售后政策、商品 FAQ；第三步 再发放 v2.1 条款",
+      "code_max": 6.58,
+      "code_our_file": "02_分析/计算脚本/07_build_agent.py",
+      "code_other_file": "计算脚本/09_build_app.py"
+    },
+    "202471019 彭文茜（题目 G）": {
+      "report": "202471019-彭文茜-题目G-分析报告.pdf",
+      "report_overall_8gram": 1.76,
+      "max_para": 15.91,
+      "max_para_index": 0,
+      "max_para_excerpt": "说明：页码为正文连续页码；封面与目录不计入正文页数。 大连财经学院 · 202471020 冉啟璇 · 题目 H",
+      "code_max": 7.41,
+      "code_our_file": "02_分析/计算脚本/07_build_agent.py",
+      "code_other_file": "计算脚本/06_app.py"
+    },
+    "202471019 旧版模拟数据": {
+      "report": "202471019-彭文茜-题目G-实训报告.pdf",
+      "report_overall_8gram": 1.57,
+      "max_para": 9.09,
+      "max_para_index": 0,
+      "max_para_excerpt": "说明：页码为正文连续页码；封面与目录不计入正文页数。 大连财经学院 · 202471020 冉啟璇 · 题目 H",
+      "code_max": 6.62,
+      "code_our_file": "02_分析/计算脚本/07_build_agent.py",
+      "code_other_file": "计算脚本/06_app.py"
+    },
+    "202471002 毕鑫宇（题目 G）": {
+      "report": "202471002-毕鑫宇-题目G-实训报告.pdf",
+      "report_overall_8gram": 1.75,
+      "max_para": 13.13,
+      "max_para_index": 4,
+      "max_para_excerpt": "题目提供的材料包括 2025-06 至 2026-11 的工单与评价、v1/v2 两版售后政策、商品 FAQ；第三步 再发放 v2.1 条款",
+      "code_max": 6.81,
+      "code_our_file": "02_分析/计算脚本/09_code_shots.py",
+      "code_other_file": "04_报告/build_training_report.py"
+    }
+  },
+  "summary_overall": [
+    [
+      "202471007 韩晓妍（同题 H）",
+      "1.70"
+    ],
+    [
+      "202471018 潘彦孜（同题 H）",
+      "4.86"
+    ],
+    [
+      "202471017 苗雨萌（题目 G）",
+      "1.36"
+    ],
+    [
+      "202471019 彭文茜（题目 G）",
+      "0.00"
+    ],
+    [
+      "202471019 旧版模拟数据",
+      "0.57"
+    ],
+    [
+      "202471002 毕鑫宇（题目 G）",
+      "0.00"
+    ]
+  ]
+}
