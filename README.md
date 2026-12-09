@@ -14,7 +14,7 @@ GitHub 仓库：https://github.com/yingjiangkaifeiji/ecom-service-agent-review-2
 01_数据/          官方原始数据、清洗脚本、清洗后数据、源文件校验
 02_分析/          人工标注、计算脚本、中间结果（归因/SLA/知识库/评测/假设）
 03_应用/          单文件离线客服助手（客服助手.html）与 engine.js
-04_报告/          分析报告 DOCX/PDF、一页纸摘要、图 1—6
+04_报告/          实训报告 DOCX/PDF、分析报告长版、一页纸摘要、图 1—5
 05_演示/          演讲稿 DOCX/PDF/MD、演示视频 MP4
 06_过程/          对账表、手算稿、决策日志、变更响应、AI纠错、答辩、复现索引、相似度自检
 AI使用记录.md     AI 使用、采纳、拒绝与修正
@@ -40,11 +40,14 @@ node 02_分析/计算脚本/06_run_eval.js
 # 5) 生成助手、图表、报告
 python3 02_分析/计算脚本/07_build_agent.py
 python3 02_分析/计算脚本/08_make_charts.py
+python3 02_分析/计算脚本/09_code_shots.py
 python3 02_分析/计算脚本/10_build_report.py
+python3 02_分析/计算脚本/10b_build_practice_report.py
 python3 02_分析/计算脚本/11_build_aux.py
 
-# 6) 最终数字验收（45 项）
+# 6) 最终验收（45 项数字 + 24 项实训报告版式）
 python3 06_过程/最终验收/14_final_acceptance.py
+python3 06_过程/最终验收/15_practice_report_check.py
 ```
 
 打开 `03_应用/客服助手.html` 即可离线使用，不需要服务器、不需要联网。
@@ -72,7 +75,7 @@ python3 06_过程/最终验收/14_final_acceptance.py
 
 ## 备注
 
-- 报告正文 10 页（要求 8—12 页），全文 16 页（封面、目录、正文、附录）。
+- 按学院五段式目录生成的实训报告：正文 9 页（第 3—11 页，要求 8—12 页）、全文 15 页；原分析报告长版 16 页作为备份保留。
 - `05_演示/` 已含 3 分 38 秒 MP4（1600×900，H.264/AAC）与演讲稿；旁白由 AI 语音合成，仅作交付备份，现场可按演讲稿本人讲解。
 
 - `12_build_video.py` 的合成源音频较大，正式包只保留成品 MP4，未放 `05_演示/音频/`；若需重录，按 `05_演示/演讲稿.md` 重新生成旁白即可。

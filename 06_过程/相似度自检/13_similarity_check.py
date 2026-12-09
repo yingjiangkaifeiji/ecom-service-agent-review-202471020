@@ -18,7 +18,7 @@ PROJ = BASE / "202471020_冉啟璇_题目H"
 OUT = PROJ / "06_过程" / "相似度自检"
 OUT.mkdir(parents=True, exist_ok=True)
 
-OUR_REPORT = PROJ / "04_报告" / "202471020-冉啟璇-题目H-分析报告.pdf"
+OUR_REPORT = PROJ / "04_报告" / "202471020-冉啟璇-题目H-实训报告.pdf"
 OUR_SUMMARY = PROJ / "04_报告" / "202471020-冉啟璇-题目H-一页纸摘要.pdf"
 
 TARGETS = [

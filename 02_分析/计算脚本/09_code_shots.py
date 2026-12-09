@@ -61,3 +61,5 @@ if __name__ == "__main__":
            "01_build_datasets.py · 去重与双口径 SLA", "代码节选_清洗.png")
     render(ROOT / "03_应用" / "engine_template.js", 165, 213,
            "engine_template.js · 拒答 / 定版 / 检索", "代码节选_引擎.png")
+    render(ROOT / "02_分析" / "计算脚本" / "03_build_kb.py", 83, 112,
+           "03_build_kb.py · 政策差异与版本裁定卡", "代码节选_知识库.png")

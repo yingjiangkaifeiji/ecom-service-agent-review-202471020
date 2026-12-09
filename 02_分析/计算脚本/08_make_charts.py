@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import json
+import shutil
+
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.patches import FancyBboxPatch, Rectangle
@@ -140,6 +143,78 @@ def evaluation():
     save(fig, "图5_评测通过率.png")
 
 
+
+def manual_attribution():
+    """图2：人工基准 30 条的归因分布（分母为人工样本数）。"""
+    df = pd.read_csv(ROOT / "02_分析/人工标注/差评人工标注_30条.csv", encoding="utf-8-sig")
+    order = ["服务响应", "履约时效", "质量与破损", "描述偏差", "退换流程", "证据不足"]
+    counts = df["primary_label"].value_counts().reindex(order, fill_value=0)
+    total = int(counts.sum())
+    fig, ax = plt.subplots(figsize=(10, 5.8))
+    colors = [GREEN, GREEN2, SAND, "#8fa9a0", "#b9c9c1", "#d9c6a8"]
+    bars = ax.barh(order, counts.values, color=colors, height=0.58)
+    ax.invert_yaxis()
+    for b, n in zip(bars, counts.values):
+        pct = n / total * 100
+        ax.text(n + 0.18, b.get_y() + b.get_height() / 2, f"{int(n)} 条（{pct:.1f}%）",
+                va="center", fontsize=10.5, color=INK, fontweight="bold")
+    ax.set_xlim(0, max(counts.values) + 3)
+    ax.set_xlabel("评价条数（条）", fontsize=10)
+    ax.set_ylabel("人工主归因", fontsize=10)
+    ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
+    for s in ["top", "right"]:
+        ax.spines[s].set_visible(False)
+    ax.set_title("差评真实归因分布：人工基准 30 条（2026-05）", fontsize=14, loc="left", color=INK, pad=12)
+    ax.text(0.0, -0.18, "分母为人工标注样本数 n=30；空文本 5 条全部归入“证据不足”，不按星级外推。",
+            transform=ax.transAxes, fontsize=8.8, color=MUTED)
+    save(fig, "图2_人工归因分布.png")
+
+
+def evaluation_types():
+    """图5：评测集按题型通过率（设计集四类 + 压力集首跑/修正 + 盲测）。"""
+    design = json.loads((MID / "eval_design.json").read_text())
+    first = json.loads((MID / "eval_stress_first.json").read_text())
+    final = json.loads((MID / "eval_stress_final.json").read_text())
+    blind = json.loads((MID / "eval_blind.json").read_text())
+    types = ["normal", "version", "conflict", "refusal"]
+    names = {"normal": "正常题", "version": "版本题", "conflict": "冲突题", "refusal": "拒答题"}
+    rows = {t: [0, 0] for t in types}
+    for r in design["rows"]:
+        rows[r["type"]][1] += 1
+        rows[r["type"]][0] += int(r["ok"])
+    labels, rates, notes, colors = [], [], [], []
+    for t in types:
+        labels.append(f"设计集·{names[t]}\n({rows[t][0]}/{rows[t][1]})")
+        rates.append(rows[t][0] / rows[t][1] * 100)
+        notes.append(f"{rows[t][0]}/{rows[t][1]}")
+        colors.append(GREEN)
+    for label, d, color in [("压力集首跑\n(6/10)", first, SAND), ("压力集修正\n(10/10)", final, GREEN2), ("盲测\n(8/8)", blind, GREEN)]:
+        labels.append(label)
+        rates.append(d["rate"])
+        notes.append(f"{d['pass']}/{d['total']}")
+        colors.append(color)
+    fig, ax = plt.subplots(figsize=(11, 5.8))
+    bars = ax.bar(labels, rates, color=colors, width=0.6)
+    for b, r, n in zip(bars, rates, notes):
+        ax.text(b.get_x() + b.get_width() / 2, r + 2.5, f"{r:.0f}%\n({n})",
+                ha="center", va="bottom", fontsize=8.8, color=INK, fontweight="bold")
+    ax.set_ylim(0, 115)
+    ax.set_ylabel("通过率（%）", fontsize=10)
+    ax.set_xlabel("题型 / 评测集", fontsize=10)
+    ax.tick_params(axis="x", labelsize=8.4)
+    ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
+    for s in ["top", "right"]:
+        ax.spines[s].set_visible(False)
+    ax.set_title("评测集按题型通过率：拒答 7/7，首跑暴露口语问法短板", fontsize=13.5, loc="left", color=INK, pad=12)
+    ax.text(0.0, -0.22, "设计集四类各 7 题；压力集首跑 strict 模式 6/10，补同义词后 10/10；盲测只在最终版跑一次。",
+            transform=ax.transAxes, fontsize=8.4, color=MUTED)
+    save(fig, "图5_评测题型通过率.png")
+
 if __name__ == "__main__":
-    flow(); attribution(); sla(); timeline(); evaluation()
+    flow(); attribution(); manual_attribution(); sla(); timeline(); evaluation(); evaluation_types()
+    # 新版实训报告的图号映射（旧报告仍保留原文件名）
+    shutil.copyfile(OUT / "图4_政策版本时间轴.png", OUT / "图2_政策版本时间轴.png")
+    shutil.copyfile(OUT / "图2_人工归因分布.png", OUT / "图3_差评真实归因分布.png")
+    shutil.copyfile(OUT / "图5_评测题型通过率.png", OUT / "图4_评测题型通过率.png")
+    shutil.copyfile(OUT / "图6_助手界面.png", OUT / "图5_助手界面.png")
     print("charts saved", sorted(p.name for p in OUT.glob("图*.png")))
