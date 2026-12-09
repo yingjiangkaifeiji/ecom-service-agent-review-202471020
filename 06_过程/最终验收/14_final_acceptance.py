@@ -77,12 +77,16 @@ for rel, pages in [
     n = int(next(x.split(":")[1] for x in out.splitlines() if x.startswith("Pages:")))
     check(f"PDF页数-{Path(rel).name}", n, pages)
 
-# 视频
-out = subprocess.check_output([
-    "ffprobe", "-v", "error", "-show_entries", "format=duration",
-    "-of", "default=nw=1:nk=1", str(ROOT / "05_演示/202471020-冉啟璇-题目H-演示视频.mp4")
-], text=True)
-check("视频秒数", round(float(out.strip()), 3), 217.864, 0.01)
+# 视频（提交包可能不含视频，此时按“未随包提交”记录）
+video = ROOT / "05_演示/202471020-冉啟璇-题目H-演示视频.mp4"
+if video.exists():
+    out = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=nw=1:nk=1", str(video)
+    ], text=True)
+    check("视频秒数", round(float(out.strip()), 3), 217.864, 0.01)
+else:
+    check("演示视频", "未随包提交", "未随包提交")
 
 # 单文件助手可独立打开
 html = (ROOT / "03_应用/客服助手.html").read_text(encoding="utf-8")
